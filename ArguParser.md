@@ -14,3 +14,9 @@
     defineOfArgu.put("-c,--Check", new ArguConfig("Check", EArguQuantity.SINGLE)); 
     defineOfArgu.put("-d,--D", new ArguConfig("Datas", EArguQuantity.MULTIPLE)); 
 ```
+上面代碼透過列舉 EArguQuantity 決定參數可以接的值的行為:
+* MULTIPLE: More than one, including one
+* SINGLE: nly one and no empty
+* SIGN: Empty. Just as sign
+* QUESTION: One or empty
+* QUESTIONS: More than one or empty
