@@ -5,4 +5,10 @@
 首先我些來介紹它的使用方法, 首先我們會用到 **[java.util.HashMap](http://docs.oracle.com/javase/7/docs/api/java/util/HashMap.html)** 來存放我們對 Console 參數的定義, 其中Key 是存放參數的標示如 '-a,--auto' 等, 如果有多個標示, 可以用',' 分隔開來. 再來是Value存放該參數的定義, 稍後透過 Argument 的介面可以將你設定過的參數說明取出來. 最後再將實際由 Main 函數讀入的 String args 與你定義的參數傳入類別 **ArguParser**. 接下來就參考下面的使用範例.<br/>
 <br/>
 ###使用說明
-要使用這個類別來解析命令列參數前, 你必須先定義好你有那些參數, 這便是第一步. 而在定義參數的過程中你可能對每個參數期望不一. 譬如有些參數只是當作 _flag_ 使用, 並不會接值; 但是有些參數會給值, 甚至是多個值. 而這些都必須在定義參數時說明的. 底下是一個定義參數的使用範例:
+要使用這個類別來解析命令列參數前, 你必須先定義好你有那些參數, 這便是第一步. 而在定義參數的過程中你可能對每個參數期望不一. 譬如有些參數只是當作 _flag_ 使用, 並不會接值; 但是有些參數會給值, 甚至是多個值. 而這些都必須在定義參數時說明的. 底下是一個定義參數的使用範例:<br/>
+    /* Step1 : Define argument meaning */
+    HashMap<String, Object> defineOfArgu = new HashMap<String, Object>();
+    defineOfArgu.put("-a,--Auto", new ArguConfig("Auto Setup.", EArguQuantity.SIGN)); 
+    defineOfArgu.put("-b,--Block", "Block Until..."); 
+    defineOfArgu.put("-c,--Check", new ArguConfig("Check", EArguQuantity.SINGLE)); 
+    defineOfArgu.put("-d,--D", new ArguConfig("Datas", EArguQuantity.MULTIPLE)); 
