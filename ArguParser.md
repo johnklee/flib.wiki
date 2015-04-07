@@ -29,3 +29,34 @@ defineOfArgu.put("-d,--D", new ArguConfig("Datas", EArguQuantity.MULTIPLE));
  */             
 ArguParser parser = new ArguParser(defineOfArgu, args);
 ```
+最後便是透過 **ArguParser** 判斷並取出對應參數的設定:<br/>
+```java
+/* Step3 : Fetch argument and analysing */
+                System.out.printf("\t[Info] Parsing argument:\n");
+                if(parser.isSuccessive)
+                {
+                        ArrayList<Argument> argSet = parser.getSettingArgu();
+                        for (Argument a : argSet) {
+                                System.out.print("You have give " + a.getKey() + " which means: " + a.getDescript());
+                                if (a.getValue()!=null) {
+                                        System.out.printf(" with value='%s'\n", a.getValue());
+                                } else if(a.getValues().size()>0){
+                                        List<Object> vals = a.getValues();
+                                        System.out.printf(" with values='%s'", vals.get(0));
+                                        for(int i=1; i<vals.size(); i++) System.out.printf(", '%s'", vals.get(i));
+                                        System.out.println();                                   
+                                } else {
+                                        System.out.println();
+                                }
+                        }
+                }
+                System.out.println();
+                if(parser.lastArgument.size()>0)
+                {                       
+                        StringBuffer lastArguBuf = new StringBuffer();
+                        for(String arg:parser.lastArgument) lastArguBuf.append(String.format("%s ", arg));
+                        System.out.printf("\t[Info] Undef argument(s): [%s]\n", lastArguBuf.toString().trim());
+                }
+                System.out.printf("\t[Info] Show argument usage:\n");
+                parser.showArgus();
+```
