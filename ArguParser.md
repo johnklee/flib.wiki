@@ -8,12 +8,12 @@ https://code.google.com/p/frequent-used-functionality/wiki/ArguParser
 ###使用說明
 要使用這個類別來解析命令列參數前, 你必須先定義好你有那些參數, 這便是第一步. 而在定義參數的過程中你可能對每個參數期望不一. 譬如有些參數只是當作 _flag_ 使用, 並不會接值; 但是有些參數會給值, 甚至是多個值. 而這些都必須在定義參數時說明的. 底下是一個定義參數的使用範例:<br/>
 ```java
-    /* Step1 : Define argument meaning */
-    HashMap<String, Object> defineOfArgu = new HashMap<String, Object>();
-    defineOfArgu.put("-a,--Auto", new ArguConfig("Auto Setup.", EArguQuantity.SIGN)); 
-    defineOfArgu.put("-b,--Block", "Block Until..."); 
-    defineOfArgu.put("-c,--Check", new ArguConfig("Check", EArguQuantity.SINGLE)); 
-    defineOfArgu.put("-d,--D", new ArguConfig("Datas", EArguQuantity.MULTIPLE)); 
+/* Step1 : Define argument meaning */
+HashMap<String, Object> defineOfArgu = new HashMap<String, Object>();
+defineOfArgu.put("-a,--Auto", new ArguConfig("Auto Setup.", EArguQuantity.SIGN)); 
+defineOfArgu.put("-b,--Block", "Block Until..."); 
+defineOfArgu.put("-c,--Check", new ArguConfig("Check", EArguQuantity.SINGLE)); 
+defineOfArgu.put("-d,--D", new ArguConfig("Datas", EArguQuantity.MULTIPLE)); 
 ```
 上面代碼透過列舉 EArguQuantity 決定參數可以接的值的行為:
 * MULTIPLE: More than one, including one
@@ -21,3 +21,11 @@ https://code.google.com/p/frequent-used-functionality/wiki/ArguParser
 * SIGN: Empty. Just as sign
 * QUESTION: One or empty
 * QUESTIONS: More than one or empty
+<br/>
+接著你便可以將 main 函數的 args 陣列與剛剛定義的參數一同傳遞給 **ArguParser** 的建構子進行命令列參數的解析:<br/>
+```java
+/*
+ * Step2 : Pass argument defination and actualy argu read from console into Class:ArguParser
+ */             
+ArguParser parser = new ArguParser(defineOfArgu, args);
+```
