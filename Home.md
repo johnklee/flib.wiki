@@ -6,6 +6,6 @@
 * 命令列參數的讀取: **[ArguParser](https://github.com/johnklee/flib/wiki/ArguParser)**
 * Hex string 與 byte 間的轉換: **[HexByteKit](https://github.com/johnklee/flib/wiki/HexByteKit)**
 * 檔案讀取: **[QSReader](https://github.com/johnklee/flib/wiki/QSReader)**
-* 檔案寫入: **[QSWriter](https://code.google.com/p/frequent-used-functionality/wiki/QSWriter)**
+* 檔案寫入: **[QSWriter](https://github.com/johnklee/flib/wiki/QSWriter)**
 * 時間字串: **[TimeStr](https://code.google.com/p/frequent-used-functionality/wiki/TimeStr)**
 * 系統狀態: **[MonitorServiceImpl](https://code.google.com/p/frequent-used-functionality/wiki/MonitorServiceImpl)**
