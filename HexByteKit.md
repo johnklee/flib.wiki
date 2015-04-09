@@ -38,3 +38,9 @@ byte tb[] = HexByteKit.Hex2Byte(hexStr);
 String ns = new String(tb, "Unicode");
 System.out.printf("New Str='%s'\n", ns);
 ```
+這邊我先將字串轉成 hex string, 再利用 **HexByteKit** 將 hex string 轉為 byte array 後, 建立一個新的字串物件並將這個 byte array 視為 "Unicode" 的編碼. 輸出結果可以發現原字串與新字串相同, 說明 hex string 轉 byte array 正確. 輸出結果如下:
+```
+Original Str='abcABC123繁體简体!@#$'
+Hex string(Little-endian): 0xFEFF0061006200630041004200430031003200337E419AD47B804F530021004000230024
+New Str='abcABC123繁體简体!@#$'
+```
