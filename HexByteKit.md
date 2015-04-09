@@ -27,3 +27,14 @@ Hex string(Little-endian, offset=2 bytes): 0x00610062006300410042004300310032003
 Hex string(Big-endian, offset=2 bytes): 0x230040002100534F807BD49A417E330032003100430042004100630062006100FFFE
 ```
 有關 Big-endian/Little-endian 的說明, 可以參考 [Endianness](http://en.wikipedia.org/wiki/Endianness). 另外在第二行輸出有 "FEFF" 的奇怪 hex string, 這是因為 Unicode 的 [BOM](http://en.wikipedia.org/wiki/Byte_order_mark) (<font color="blue">Byte order mark</font>) 造成. 另外預設 **HexByteKit** 在轉換 byte array 到 hex string 是使用 Little-endian.
+#### Hex String to byte array
+使用範例:<br/>
+```java
+System.out.printf("Original Str='%s'\n", str);
+byte b[] = str.getBytes("Unicode");
+String hexStr = HexByteKit.Byte2Hex(b);
+System.out.printf("Hex string(Little-endian): 0x%s\n", hexStr);
+byte tb[] = HexByteKit.Hex2Byte(hexStr);
+String ns = new String(tb, "Unicode");
+System.out.printf("New Str='%s'\n", ns);
+```
