@@ -10,3 +10,4 @@
 * 時間字串: **[TimeStr](https://github.com/johnklee/flib/wiki/TimeStr)**
 * 系統狀態: **[MonitorServiceImpl](https://github.com/johnklee/flib/wiki/MonitorServiceImpl)**
 * 統計數字: **[CountMap](https://github.com/johnklee/flib/wiki/CountMap)**
+* Java 的 Pexpect 模組: **[JExpect](https://code.google.com/p/frequent-used-functionality/wiki/JExpect)**
