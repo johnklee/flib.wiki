@@ -58,3 +58,36 @@ e has 2
 f has 1
 d has 1
 ```
+### CountMap Usage
+但是透過 **CountMap** 這些工作就變得簡單. 範例代碼如下:<br/>
+```java
+// 0) Counting data
+String[] datas = { "a", "a", "b", "a", "c", "d", "b", "c", "a", "e", "b", "c", "e", "f" };
+
+// 1) Start Counting
+CountMap cm = new CountMap();
+for (int i = 0; i < datas.length; i++) cm.count(datas[i]);
+
+// 2) Show Data in Des Order
+System.out.printf("\t[Info] Desc:\n%s\n", cm);
+cm.asc(); // Using Asc order
+System.out.printf("\t[Info] Asc:\n%s\n", cm);
+```
+輸出結果:
+```
+        [Info] Desc:
+a(4)
+c(3)
+b(3)
+e(2)
+f(1)
+d(1)
+
+        [Info] Asc:
+f(1)
+d(1)
+e(2)
+b(3)
+c(3)
+a(4)
+```
