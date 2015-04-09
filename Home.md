@@ -4,7 +4,7 @@
 ### Details
 個 project 之所以取作 flib, 是取 frequently used library 的簡稱. 底下會針對我最常用的類別做一個清單索引, 方便快速查詢:<br/>
 * 命令列參數的讀取: **[ArguParser](https://github.com/johnklee/flib/wiki/ArguParser)**
-* Hex string 與 byte 間的轉換: **[HexByteKit](https://code.google.com/p/frequent-used-functionality/wiki/HexByteKit)**
+* Hex string 與 byte 間的轉換: **[HexByteKit](https://github.com/johnklee/flib/wiki/HexByteKit)**
 * 檔案讀取: **[QSReader](https://code.google.com/p/frequent-used-functionality/wiki/QSReader)**
 * 檔案寫入: **[QSWriter](https://code.google.com/p/frequent-used-functionality/wiki/QSWriter)**
 * 時間字串: **[TimeStr](https://code.google.com/p/frequent-used-functionality/wiki/TimeStr)**
