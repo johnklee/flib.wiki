@@ -69,7 +69,7 @@ public static void NormalRead() throws Exception
 	br.close();
 }
 ```
-但如果是類別 QSReader 只要設定兩個屬性就搞定:<br/>
+但如果是類別 **QSReader** 只要設定兩個屬性就搞定:<br/>
 ```java
 public static void QSReaderEx() throws Exception 
 {
@@ -85,3 +85,50 @@ public static void QSReaderEx() throws Exception
 }
 ```
 ### 編碼不同造成中文亂碼
+由於文件編碼與 Java 讀取使用編碼不同造成亂碼, 一般會如下處理: <br/>
+```java
+public static void NormalRead() throws Exception 
+{
+	File f = new File("test.txt");
+	// 下面代碼使用 "big5" 開啟檔案
+	BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f),"big5"));
+	String line;
+	while((line=br.readLine())!=null)
+	{
+		if(line.isEmpty() || line.trim().startsWith("#")) continue;
+		System.out.printf("\t[Info] Read '%s'\n", line);
+	}
+	br.close();
+}
+```
+如果是使用類別 **QSReader** ,則只要設定類別屬性 ENCODING 即可:<br/>
+```java
+public static void QSReaderEx() throws Exception 
+{
+	QSReader.ENCODING = "big5"; // 設定開啟檔案的編碼
+	QSReader qsr = new QSReader("test.txt");
+	qsr.skipCommentLine = qsr.skipEmptyLine = true;
+	qsr.open();
+	for(String line:qsr)
+	{
+		System.out.printf("\t[Info] Read '%s'\n", line);
+	}
+	qsr.close();
+}
+```
+### 開啟壓縮檔
+更方便的是如果你的檔案是個壓縮檔 (.gz, bz2), 使用 **QSReader** 就跟開啟一般檔案沒有兩樣. 底下是範歷代碼:<br/>
+```java
+public static void QSReaderEx() throws Exception 
+{
+	QSReader.ENCODING = "big5"; // 設定開啟檔案的編碼
+	QSReader qsr = new QSReader("test.csv.bz2", EFileType.BZ2); // 使用 BZ2 格式開啟檔案
+	qsr.skipCommentLine = qsr.skipEmptyLine = true;
+	qsr.open();
+	for(String line:qsr)
+	{
+		System.out.printf("\t[Info] Read '%s'\n", line);
+	}
+	qsr.close();
+}
+```
