@@ -91,3 +91,21 @@ b(3)
 c(3)
 a(4)
 ```
+如果你要自己處理排序的結果, **CountMap** 有實作 **Iterable** 介面, 因此你可以輕鬆使用 for-loop 來取出結果:<br/>
+```java
+import flib.util.CountMap
+
+def datas = [ "a", "a", "b", "a", "c", "d", "b", "c", "a", "e", "b", "c", "e", "f" ]
+
+// 1) Start Counting
+CountMap cm = new CountMap();
+for (int i = 0; i < datas.size(); i++) cm.count(datas[i]);
+
+printf("\t[Info] Counting Result: ")
+for(CountMap.Pair p:cm)
+{
+	printf("%s:%d ", p.key, p.cnt)
+}
+println()
+```
+(上面為 Groovy 代碼)
