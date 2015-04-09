@@ -33,3 +33,8 @@ This is line4
         [Info] Read ''
         [Info] Read 'This is line4'
 ```
+上面輸出有下面的問題: <br/>
+* 因為檔案是 big5 編碼, 但是 Java 在讀出時使用 utf-8 編碼, 造成中文亂碼.
+* 空白與註解行不希望列印出來.
+* 代碼過於繁瑣
+底下將透過類別 **QSReader** 來解決上面三個問題.
