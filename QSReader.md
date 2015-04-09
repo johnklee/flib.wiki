@@ -13,3 +13,13 @@ public static void NormalRead() throws Exception
     br.close();
 }
 ```
+假設有個測試檔案 "test.txt":
+```
+This ls line1
+# This is note message
+This is line3
+This is line4
+中文字
+
+This is line4
+```
