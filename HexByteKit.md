@@ -17,3 +17,12 @@ System.out.printf("Hex string(Byte sep=':'): 0x%s\n", HexByteKit.Byte2Hex(b,":")
 System.out.printf("Hex string(Little-endian, offset=2 bytes): 0x%s\n", HexByteKit.Byte2Hex(b, 2, b.length, "", 0));
 System.out.printf("Hex string(Big-endian, offset=2 bytes): 0x%s\n", HexByteKit.Byte2Hex(b, 2, b.length, "", 1));
 ```
+輸出結果:
+```
+Str='abcABC123繁體简体!@#$'
+Hex string(Little-endian): 0xFEFF0061006200630041004200430031003200337E419AD47B804F530021004000230024
+Hex string(Big-endian): 0x2400230040002100534F807BD49A417E330032003100430042004100630062006100FFFE
+Hex string(Byte sep=':'): 0xFE:FF:00:61:00:62:00:63:00:41:00:42:00:43:00:31:00:32:00:33:7E:41:9A:D4:7B:80:4F:53:00:21:00:40:00:23:00:24:
+Hex string(Little-endian, offset=2 bytes): 0x0061006200630041004200430031003200337E419AD47B804F530021004000230024
+Hex string(Big-endian, offset=2 bytes): 0x230040002100534F807BD49A417E330032003100430042004100630062006100FFFE
+```
