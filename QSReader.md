@@ -41,3 +41,16 @@ This is line4
 底下將透過類別 **QSReader** 來解決上面三個問題.
 
 ### 代碼過於繁瑣
+使用 **QSReader** 類別來讀取檔案相當簡單, 概念是來自 [Python 的檔案處理](http://docs.python.org/2/library/stdtypes.html#bltin-file-objects).一個使用範例代碼如下: <br/>
+```java
+        public static void QSReaderEx() throws Exception
+        {
+                QSReader qsr = new QSReader("test.txt");
+                qsr.open();  // 開啟檔案
+                for(String line:qsr) // QSReader 可以使用 for-loop 一行行讀出內容
+                {
+                        System.out.printf("\t[Info] Read '%s'\n", line);
+                }
+                qsr.close(); // 關閉檔案
+        }
+```
