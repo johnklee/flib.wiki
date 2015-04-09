@@ -23,3 +23,13 @@ This is line4
 
 This is line4
 ```
+由上面代碼讀入後, 輸出如下: <br/>
+```
+        [Info] Read 'This ls line1'
+        [Info] Read '# This is note message'
+        [Info] Read 'This is line3'
+        [Info] Read 'This is line4'
+        [Info] Read '����r'
+        [Info] Read ''
+        [Info] Read 'This is line4'
+```
