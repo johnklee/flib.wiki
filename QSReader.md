@@ -54,3 +54,34 @@ public static void QSReaderEx() throws Exception
 		qsr.close(); // 關閉檔案
 }
 ```
+### 忽略空白行與註解行
+使用類別 **QSReader** 還有個好處, 如果是一般代碼要略過空白行與註解行, 可能如下處理: <br/>
+```java
+public static void NormalRead() throws Exception 
+{
+	File f = new File("test.txt");
+	BufferedReader br = new BufferedReader(new FileReader(f));
+	String line;
+	while((line=br.readLine())!=null) {
+		if(line.isEmpty() || line.trim().startsWith("#")) continue; // 略過空白行與註解行
+		System.out.printf("\t[Info] Read '%s'\n", line);
+	}
+	br.close();
+}
+```
+但如果是類別 QSReader 只要設定兩個屬性就搞定:<br/>
+```java
+public static void QSReaderEx() throws Exception 
+{
+	QSReader qsr = new QSReader("test.txt");
+	// 下面設定略過空白行與註解行
+	qsr.skipCommentLine = qsr.skipEmptyLine = true;
+	qsr.open();
+	for(String line:qsr)
+	{
+		System.out.printf("\t[Info] Read '%s'\n", line);
+	}
+	qsr.close();
+}
+```
+### 編碼不同造成中文亂碼
