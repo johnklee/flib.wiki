@@ -8,4 +8,4 @@
 * 檔案讀取: **[QSReader](https://github.com/johnklee/flib/wiki/QSReader)**
 * 檔案寫入: **[QSWriter](https://github.com/johnklee/flib/wiki/QSWriter)**
 * 時間字串: **[TimeStr](https://github.com/johnklee/flib/wiki/TimeStr)**
-* 系統狀態: **[MonitorServiceImpl](https://code.google.com/p/frequent-used-functionality/wiki/MonitorServiceImpl)**
+* 系統狀態: **[MonitorServiceImpl](https://github.com/johnklee/flib/wiki/MonitorServiceImpl)**
