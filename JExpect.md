@@ -3,3 +3,13 @@ Python 的 **[Pexpect 模組](https://pexpect.readthedocs.org/en/latest/index.ht
 
 ### Usage Of JExpect
 **JExpect** 上提供靜態方法 Spawn(String cmd) 讓你可以透過 Spawn 一個新的 Process 來執行給定命令:<br/>
+```java
+/** 
+ * BD: Spawn a Process by executing given command. 
+ *  
+ * @param cmd: Command to execute in Spawn process. 
+ * @return 
+ * @throws Exception 
+ */  
+public static ISpawnProcess Spawn(String cmd) throws Exception 
+```
