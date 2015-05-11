@@ -1,2 +1,2 @@
 * **JExpect:** 
-** Support escape character in Interactive mode.
+    * Support escape character in Interactive mode.
