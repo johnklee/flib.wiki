@@ -18,6 +18,7 @@ try
     System.out.printf("Return code=%d\n", process.waitFor());
 }
 catch (Exception e)
-{                                                                                                                                               e.printStackTrace()
+{
+    e.printStackTrace()
 }
 ```
